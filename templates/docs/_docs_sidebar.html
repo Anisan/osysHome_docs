@@ -1,0 +1,46 @@
+{# Categories and documents tree. Responsive: offcanvas below lg, full-height column on lg+. #}
+<div class="offcanvas-lg offcanvas-start docs-nav-offcanvas" tabindex="-1" id="docsNavSidebar" aria-labelledby="docsNavSidebarLabel">
+  <div class="offcanvas-header d-lg-none border-bottom py-2">
+    <h5 class="offcanvas-title" id="docsNavSidebarLabel">{{ _('Categories') }}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docsNavSidebar" aria-label="{{ _('Close') }}"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <aside class="docs-side-panel d-flex flex-column h-100">
+      <div class="docs-side-header py-2 px-3 border-bottom d-none d-lg-block flex-shrink-0">
+        <h6 class="mb-0">{{ _('Categories') }}</h6>
+      </div>
+      <div class="docs-side-filter px-2 py-2 border-bottom flex-shrink-0">
+        <input type="text" id="docs-tree-filter" class="form-control form-control-sm" placeholder="{{ _('Filter tree...') }}" autocomplete="off" />
+      </div>
+      <div class="docs-side-scroll flex-grow-1 overflow-auto">
+        <div class="accordion accordion-flush" id="docs-categories-accordion">
+          {% for cat in tree %}
+          <div class="accordion-item border-0 border-bottom docs-tree-cat" data-cat-heading="{{ cat.heading|lower }}">
+            <h2 class="accordion-header d-flex align-items-stretch">
+              <button class="accordion-button collapsed py-2 shadow-none small flex-grow-1 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#cat-{{ cat.source_id }}" aria-expanded="false" aria-controls="cat-{{ cat.source_id }}">
+                <i class="fas fa-chevron-right accordion-arrow me-2" style="transition: transform 0.2s; width: 0.6rem;"></i>
+                <img src="{{ cat.icon_url }}" alt="" class="me-2 docs-cat-icon" height="20" width="20" style="object-fit: contain;" onerror="this.src='{{ config.ASSETS_ROOT }}/images/module.png'">
+                <span class="docs-cat-label">{{ cat.heading }}</span>
+              </button>
+              <a href="{{ url_for('Docs.docs_home', category=cat.source_id) }}" class="badge bg-secondary rounded-pill align-self-center me-2 text-decoration-none docs-tree-badge docs-tree-badge-sm docs-nav-dismiss" title="{{ _('Show list in center') }}">{{ cat.documents|length }}</a>
+            </h2>
+            <div id="cat-{{ cat.source_id }}" class="accordion-collapse collapse" data-bs-parent="#docs-categories-accordion">
+              <div class="accordion-body py-1 ps-3 pt-0">
+                <ul class="list-unstyled mb-0 docs-tree-files">
+                  {% for doc in cat.documents %}
+                  <li class="py-1 docs-tree-file ms-3" data-doc-title="{{ doc.title|lower }}">
+                    <a href="{{ doc.home_url }}" class="text-decoration-none small docs-nav-link docs-nav-dismiss {% if selected_category is defined and selected_category == cat.source_id and selected_file is defined and selected_file == doc.path %}fw-bold text-primary{% endif %}">
+                      <i class="fas fa-file-alt me-1 opacity-75"></i>{{ doc.title }}
+                    </a>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

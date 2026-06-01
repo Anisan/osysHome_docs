@@ -1,5 +1,5 @@
 {% macro docs_doc_view(content_html) %}
-  <div class="row g-4 align-items-start">
+  <div class="row g-4 align-items-start docs-doc-view">
     <div class="col-12 col-lg-9">
       <div class="d-lg-none mb-3" id="docs-toc-mobile-wrap" style="display:none;">
         <details class="docs-toc-mobile card border-0 bg-body-tertiary">
@@ -684,16 +684,33 @@
     stroke: #c9d1d9 !important;
   }
 
-  .docs-toc-column {
-    position: sticky;
-    top: 5.5rem;
-    align-self: flex-start;
+  @media (min-width: 992px) {
+    .docs-toc-column {
+      position: sticky;
+      top: var(--docs-header-offset, 5rem);
+      align-self: flex-start;
+      z-index: 1010;
+    }
+
+    .docs-toc-card {
+      max-height: calc(100vh - var(--docs-header-offset, 5rem) - 1.25rem);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+    }
   }
 
-  .docs-toc-card {
-    max-height: calc(100vh - 2rem);
-    overflow: auto;
-    border-radius: 0.75rem;
+  @media (max-width: 991.98px) {
+    .docs-toc-column {
+      position: static;
+      top: auto;
+    }
+
+    .docs-toc-card {
+      max-height: none;
+      overflow: visible;
+    }
   }
 
   .docs-toc {

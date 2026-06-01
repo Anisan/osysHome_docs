@@ -1,0 +1,86 @@
+<script src="{{ config.ASSETS_ROOT }}/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var accordionEl = document.getElementById('docs-categories-accordion');
+  var sidebarEl = document.getElementById('docsNavSidebar');
+  if (!accordionEl) return;
+
+  var DOCS_SIDEBAR_LG = 992;
+
+  function isDocsSidebarDesktop() {
+    return window.innerWidth >= DOCS_SIDEBAR_LG;
+  }
+
+  function dismissDocsNav() {
+    if (!sidebarEl || isDocsSidebarDesktop() || typeof bootstrap === 'undefined') return;
+    var instance = bootstrap.Offcanvas.getInstance(sidebarEl);
+    if (instance) instance.hide();
+  }
+
+  document.querySelectorAll('.docs-nav-dismiss').forEach(function(el) {
+    el.addEventListener('click', dismissDocsNav);
+  });
+
+  var STORAGE_KEY = 'docs-categories-open';
+  function loadState() {
+    try { var raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+  }
+  function saveState(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  var state = loadState();
+  var selectedCategory = '{{ selected_category|default("", true)|e }}';
+
+  var openCatId = selectedCategory || null;
+  if (!openCatId) {
+    for (var key in state) {
+      if (state[key]) { openCatId = key; break; }
+    }
+  }
+
+  accordionEl.querySelectorAll('.accordion-collapse').forEach(function(collapseEl) {
+    var catId = collapseEl.id.replace('cat-', '');
+    var shouldShow = openCatId === catId;
+    if (shouldShow) {
+      collapseEl.classList.add('show');
+      var btn = accordionEl.querySelector('[data-bs-target="#' + collapseEl.id + '"]');
+      if (btn) { btn.classList.remove('collapsed'); btn.setAttribute('aria-expanded', 'true'); }
+    } else {
+      collapseEl.classList.remove('show');
+      var btn2 = accordionEl.querySelector('[data-bs-target="#' + collapseEl.id + '"]');
+      if (btn2) { btn2.classList.add('collapsed'); btn2.setAttribute('aria-expanded', 'false'); }
+    }
+    collapseEl.addEventListener('shown.bs.collapse', function() {
+      var currentId = this.id.replace('cat-', '');
+      state = {};
+      state[currentId] = true;
+      saveState(state);
+    });
+  });
+
+  function applyTreeFilter() {
+    var filterInput = document.getElementById('docs-tree-filter');
+    if (!filterInput) return;
+    var q = (filterInput.value || '').trim().toLowerCase();
+    accordionEl.querySelectorAll('.docs-tree-cat').forEach(function(catEl) {
+      var heading = (catEl.getAttribute('data-cat-heading') || '');
+      var fileEls = catEl.querySelectorAll('.docs-tree-file');
+      var visibleFiles = 0;
+      fileEls.forEach(function(li) {
+        var title = (li.getAttribute('data-doc-title') || '');
+        var match = !q || heading.indexOf(q) !== -1 || title.indexOf(q) !== -1;
+        li.classList.toggle('docs-filter-hidden', !match);
+        if (match) visibleFiles++;
+      });
+      catEl.classList.toggle('docs-filter-hidden', !q ? false : visibleFiles === 0 && heading.indexOf(q) === -1);
+    });
+  }
+
+  var filterInput = document.getElementById('docs-tree-filter');
+  if (filterInput) {
+    filterInput.addEventListener('input', applyTreeFilter);
+    filterInput.addEventListener('keyup', applyTreeFilter);
+  }
+});
+</script>

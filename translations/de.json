@@ -41,6 +41,7 @@
   "Search is temporarily unavailable while the index is being built.": "Während der Indexerstellung ist die Suche vorübergehend nicht verfügbar.",
   "Select a category or a document from the list.": "Wählen Sie eine Kategorie oder ein Dokument aus der Liste aus.",
   "Show list in center": "Liste in der Mitte anzeigen",
+  "Use the menu button above to open categories.": "Verwenden Sie die Menüschaltfläche oben, um Kategorien zu öffnen.",
   "documents per module": "Dokumente pro Modul",
   "result(s)": "Ergebnis(se)"
 }

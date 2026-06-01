@@ -41,6 +41,7 @@
   "Search is temporarily unavailable while the index is being built.": "Поиск временно недоступен, пока строится индекс.",
   "Select a category or a document from the list.": "Выберите категорию или документ из списка.",
   "Show list in center": "Показать список в центре",
+  "Use the menu button above to open categories.": "Нажмите кнопку меню выше, чтобы открыть категории.",
   "documents per module": "документов на модуль",
   "result(s)": "результат(ов)"
 }

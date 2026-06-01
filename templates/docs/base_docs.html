@@ -7,30 +7,32 @@
 {% endblock %}
 
 {% block content %}
-<section class="pb-3">
-  <div class="container-fluid px-3 h-100">
-    <div class="docs-page-header mb-3">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div class="d-flex align-items-center gap-2">
-          <img src="{{ config.ASSETS_ROOT }}/images/logo.png" alt="osysHome" height="36" width="36" class="ms-3">
-          <div class="d-flex flex-column">
-            <h4 class="fw-bold mb-0">
+<section class="docs-page pb-3">
+  <div class="container-fluid docs-container">
+    <header class="docs-page-header">
+      <div class="docs-header-inner">
+        <div class="docs-header-brand d-flex align-items-center gap-2 min-w-0">
+          {% block docs_header_nav %}{% endblock %}
+          <a href="/" class="docs-header-logo-link flex-shrink-0" title="{{ _('Home') }}" aria-label="{{ _('Home') }}">
+            <img src="{{ config.ASSETS_ROOT }}/images/logo.png" alt="" height="36" width="36" class="docs-header-logo">
+          </a>
+          <div class="docs-header-titles min-w-0">
+            <h4 class="fw-bold mb-0 text-truncate">
               {% block docs_header_title %}{{ _('Documentation') }} osysHome{% endblock %}
             </h4>
             {% block docs_header_subtitle %}{% endblock %}
           </div>
         </div>
-        <div class="d-flex align-items-center gap-2 flex-wrap">
+        <div class="docs-header-actions d-flex align-items-center gap-2">
           {% block docs_header_actions %}
-            <form method="get" action="{{ url_for('Docs.docs_search') }}" class="d-flex">
-              <input type="text" name="q" class="form-control form-control-sm" style="width: 10rem;" placeholder="{{ _('Search...') }}" />
-              <button type="submit" class="btn btn-outline-secondary btn-sm ms-1"><i class="fas fa-search"></i></button>
+            <form method="get" action="{{ url_for('Docs.docs_search') }}" class="docs-header-search d-flex flex-grow-1 min-w-0">
+              <input type="text" name="q" class="form-control form-control-sm" placeholder="{{ _('Search...') }}" />
+              <button type="submit" class="btn btn-outline-secondary btn-sm flex-shrink-0" aria-label="{{ _('Search') }}"><i class="fas fa-search"></i></button>
             </form>
-            <a href="/" class="btn btn-outline-secondary btn-sm">{{ _('Back') }}</a>
           {% endblock %}
         </div>
       </div>
-    </div>
+    </header>
 
     <div class="docs-main">
       {% if index_ready is defined and not index_ready %}
@@ -72,6 +74,16 @@
 {% block stylesheets %}
 {{ super() }}
 <style>
+  .docs-page {
+    --docs-gutter-x: 1rem;
+  }
+
+  @media (min-width: 576px) {
+    .docs-page {
+      --docs-gutter-x: 1.5rem;
+    }
+  }
+
   .docs-page-header {
     position: fixed;
     top: 0;
@@ -79,9 +91,10 @@
     right: 0;
     z-index: 1030;
     margin: 0;
-    padding: 0.75rem 0 0.75rem;
+    padding: 0.625rem var(--docs-gutter-x);
     background: var(--bs-body-bg);
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
   }
 
   [data-bs-theme="dark"] .docs-page-header,
@@ -89,8 +102,64 @@
     border-bottom-color: rgba(255, 255, 255, 0.08);
   }
 
+  .docs-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .docs-container {
+    padding-left: var(--docs-gutter-x) !important;
+    padding-right: var(--docs-gutter-x) !important;
+  }
+
+  .docs-header-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .docs-header-logo-link {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    border-radius: 0.375rem;
+    transition: opacity 0.15s ease;
+  }
+
+  .docs-header-logo-link:hover {
+    opacity: 0.85;
+  }
+
+  .docs-header-logo-link:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+  }
+
+  .docs-header-titles h4 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .docs-header-actions {
+    flex: 0 1 auto;
+  }
+
+  .docs-header-search .form-control {
+    min-width: 0;
+    width: 10rem;
+  }
+
+  .docs-header-search .btn {
+    margin-left: 0.35rem;
+  }
+
   .docs-main {
-    margin-top: 4.5rem;
+    margin-top: 4rem;
+    padding-bottom: 0.75rem;
   }
 
   .docs-index-progress {
@@ -101,9 +170,56 @@
     height: 0.7rem;
   }
 
-  @media (max-width: 767.98px) {
-    .docs-page-header {
-      padding: 0.5rem 0;
+  .docs-nav-toggle {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 992px) {
+    .docs-nav-toggle {
+      display: none;
+    }
+
+    .docs-header-titles h4 {
+      font-size: 1.25rem;
+    }
+
+  }
+
+  @media (max-width: 991.98px) {
+    .docs-header-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .docs-header-actions {
+      width: 100%;
+    }
+
+    .docs-header-search {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .docs-header-search .form-control {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .docs-page {
+      --docs-gutter-x: 0.875rem;
+    }
+
+    .docs-header-titles h4 {
+      font-size: 0.95rem;
     }
   }
 </style>
@@ -113,6 +229,24 @@
 {{ super() }}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  function syncDocsHeaderOffset() {
+    var header = document.querySelector('.docs-page-header');
+    var main = document.querySelector('.docs-main');
+    if (!header) return;
+    var offset = header.offsetHeight + 10;
+    document.documentElement.style.setProperty('--docs-header-offset', offset + 'px');
+    if (main) main.style.marginTop = offset + 'px';
+  }
+
+  syncDocsHeaderOffset();
+  window.addEventListener('resize', syncDocsHeaderOffset);
+  if (typeof ResizeObserver !== 'undefined') {
+    var headerEl = document.querySelector('.docs-page-header');
+    if (headerEl) {
+      new ResizeObserver(syncDocsHeaderOffset).observe(headerEl);
+    }
+  }
+
   var container = document.getElementById('docs-index-progress');
   if (!container) return;
 

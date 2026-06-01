@@ -41,6 +41,7 @@
   "Search is temporarily unavailable while the index is being built.": "인덱스를 구축하는 동안에는 일시적으로 검색을 사용할 수 없습니다.",
   "Select a category or a document from the list.": "목록에서 카테고리나 문서를 선택하세요.",
   "Show list in center": "중앙에 목록 표시",
+  "Use the menu button above to open categories.": "카테고리를 열려면 위의 메뉴 버튼을 사용하세요.",
   "documents per module": "모듈당 문서",
   "result(s)": "결과)"
 }
