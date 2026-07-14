@@ -488,3 +488,74 @@ class Docs(BasePlugin):
     def page(self, request):
         """Public page - redirects to admin."""
         return self.admin(request)
+
+    # --- MCP integration ---
+
+    def mcp_capabilities(self):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_capabilities()
+
+    def mcp_entity_schema(self, collection: str):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_entity_schema(collection)
+
+    def mcp_list_entities(
+        self,
+        collection: str,
+        query: str = None,
+        limit: int = 100,
+        source_id: str = None,
+        locale: str = None,
+    ):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_list_entities(
+            collection,
+            query=query,
+            limit=limit,
+            source_id=source_id,
+            locale=locale,
+        )
+
+    def mcp_get_entity(self, collection: str, entity_id):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_get_entity(collection, entity_id)
+
+    def mcp_upsert_entity(self, collection: str, payload: dict, entity_id=None):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_upsert_entity(collection, payload, entity_id=entity_id)
+
+    def mcp_delete_entity(self, collection: str, entity_id):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_delete_entity(collection, entity_id)
+
+    def mcp_validate_entity_code(self, collection: str, code: str):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_validate_entity_code(collection, code)
+
+    def mcp_run_entity_dry(self, collection: str, code: str, context: dict = None):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_run_entity_dry(collection, code, context=context)
+
+    def mcp_invoke(self, operation: str, params: dict = None):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_invoke(operation, params or {})
+
+    def mcp_entity_revision(self, collection: str, entity_id):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_entity_revision(collection, entity_id)
+
+    def mcp_validate_entity(self, collection: str, payload: dict, entity_id=None):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_validate_entity(collection, payload, entity_id=entity_id)
+
+    def mcp_tools(self):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_descriptors()[0]
+
+    def mcp_resources(self):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_descriptors()[1]
+
+    def mcp_prompts(self):
+        from plugins.Docs import mcp_support
+        return mcp_support.mcp_descriptors()[2]
